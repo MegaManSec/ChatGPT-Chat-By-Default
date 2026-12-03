@@ -25,6 +25,7 @@ Every time I open chatgpt.com it lands on the Work tab, and I never want Work. T
 - Leaves Work alone if you switch to it yourself, until you go to another page or start a new chat. It knows it was you because you clicked the Work button yourself, with the mouse, a tap or the keyboard; the site switching on its own doesn't count.
 - Stops trying on a page after ten clicks in ten seconds, so it can't end up fighting the site in a loop.
 - Does nothing on conversation pages (`/c/...`), since they don't have the toggle.
+- Closes the "Join N teammates already using Google tools in ChatGPT" dialog, which only some workspace accounts get. It clicks the dialog's own close button, so nothing gets connected. To see it, turn the extension off and reload, though ChatGPT may not show it again once it has been closed; the same Google tools are under Plugins in the sidebar.
 - Finds the toggle by its English label. In other languages it falls back to matching the toggle's structure, which is less reliable.
 - Only runs on `https://chatgpt.com/*`, asks for no other permissions and makes no network requests.
 
