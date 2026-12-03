@@ -1,5 +1,7 @@
 const TOGGLE = '[role="group"][aria-label="Composer mode"]';
 const TOGGLE_FALLBACK = '[role="group"]:has(> button[aria-pressed][class*="home-mode-toggle"])';
+const CONNECT_DIALOG =
+  '[role="dialog"][data-state="open"]:has(form button[role="switch"]):has(img[src*="/images/ecosystem/apps/"]):has(a[href$="#settings/Connectors"])';
 const CHAT_LABEL = 'Chat';
 const MAX_CLICKS = 10;
 const CLICK_WINDOW_MS = 10_000;
@@ -9,6 +11,7 @@ let group: Element | null = null;
 let keepWork = false;
 let gaveUp = false;
 let clicks: number[] = [];
+const closedDialogs = new WeakSet<Element>();
 
 function findGroup(from: Document | Element): Element | null {
   if (from instanceof Element) {
@@ -55,6 +58,21 @@ function check(): void {
   chat.click();
 }
 
+function closeConnectDialog(): void {
+  const dialog = document.querySelector(CONNECT_DIALOG);
+  const close = dialog?.querySelector<HTMLButtonElement>(':scope > button');
+  if (!dialog || !close || closedDialogs.has(dialog)) {
+    return;
+  }
+  closedDialogs.add(dialog);
+  close.click();
+}
+
+function update(): void {
+  closeConnectDialog();
+  check();
+}
+
 function noteUserChoice(event: Event): void {
   if (!event.isTrusted || !(event.target instanceof Element)) {
     return;
@@ -70,10 +88,10 @@ function noteUserChoice(event: Event): void {
 
 document.addEventListener('click', noteUserChoice, true);
 
-new MutationObserver(check).observe(document, {
+new MutationObserver(update).observe(document, {
   subtree: true,
   childList: true,
   attributes: true,
   attributeFilter: ['aria-pressed', 'disabled'],
 });
-check();
+update();
