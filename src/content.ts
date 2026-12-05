@@ -1,5 +1,5 @@
 const TOGGLE = '[role="group"][aria-label="Composer mode"]';
-const TOGGLE_FALLBACK = '[role="group"]:has(> button[aria-pressed][class*="home-mode-toggle"])';
+const TOGGLE_FALLBACK = '[role="group"]:has(> button[aria-pressed][class*="mode-toggle"])';
 const CONNECT_DIALOG =
   '[role="dialog"][data-state="open"]:has(form button[role="switch"]):has(img[src*="/images/ecosystem/apps/"]):has(a[href$="#settings/Connectors"])';
 const CHAT_LABEL = 'Chat';
