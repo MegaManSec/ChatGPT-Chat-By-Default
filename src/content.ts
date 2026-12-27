@@ -1,7 +1,7 @@
 const TOGGLE = '[role="group"][aria-label="Composer mode"]';
 const TOGGLE_FALLBACK = '[role="group"]:has(> button[aria-pressed][class*="mode-toggle"])';
 const CONNECT_DIALOG =
-  '[role="dialog"][data-state="open"]:has(form button[role="switch"]):has(img[src*="/images/ecosystem/apps/"]):has(a[href$="#settings/Connectors"])';
+  '[role="dialog"][data-state="open"]:is(:has(form button[role="switch"]), :has(form img[src*="/apps/gmail/"]):has(form img[src*="/apps/google_"])):has(img[src*="/images/ecosystem/apps/"]):has(a[href$="#settings/Connectors"])';
 const CHAT_LABEL = 'Chat';
 const MAX_CLICKS = 10;
 const CLICK_WINDOW_MS = 10_000;
